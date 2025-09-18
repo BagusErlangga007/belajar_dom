@@ -1,23 +1,38 @@
-import React, { ComponentPropsWithoutRef, ReactNode } from "react";
+import styles from "./../style.module.scss";
+import clsx from "clsx";
+import React, { ReactNode, MouseEvent, FocusEvent, CSSProperties } from "react";
 
-// 1st way: Menggunakan ComponentPropsWithoutRef
-interface CustomButtonProps extends ComponentPropsWithoutRef<"button"> {
-  children: ReactNode; // Konten yang akan ditampilkan di dalam button
+type CustomButtonProps = {
+  children: ReactNode; // Konten yang ditampilkan di dalam button
   size: "small" | "medium" | "large"; // Ukuran button
-  variant: "primary" | "secondary"; // Tipe button (warna, gaya)
-}
+  variant: "primary" | "secondary"; // Tipe button (warna dan gaya)
+  onClick?: (e: MouseEvent<HTMLButtonElement>) => void;
+  onFocus?: (e: FocusEvent<HTMLButtonElement>) => void;
+  onBlur?: (e: FocusEvent<HTMLButtonElement>) => void;
+  onMouseEnter?: (e: MouseEvent<HTMLButtonElement>) => void;
+  onMouseLeave?: (e: MouseEvent<HTMLButtonElement>) => void;
+  disabled?: boolean; // Apakah button dinonaktifkan atau tidak
+  className?: string; // Menambahkan custom class CSS ke button
+  style?: CSSProperties; // Menambahkan style inline ke button
+};
 
-const CustomButton: React.FC<CustomButtonProps> = ({
+export const CustomButton: React.FC<CustomButtonProps> = ({
   children,
   size,
   variant,
-  onClick,
+  className,
   ...rest
 }) => {
-  console.log(size); // Tampilkan ukuran button
-  console.log(variant); // Tampilkan tipe button
   return (
-    <button onClick={onClick} {...rest}>
+    <button
+      className={clsx(
+        styles.button, // Style button dasar dari module SCSS
+        styles[size], // Style yang bergantung pada ukuran button (`small`, `medium`, atau `large`)
+        styles[variant], // Style yang bergantung pada tipe (`primary` atau `secondary`)
+        className // Menggabungkan custom className jika diberikan
+      )}
+      {...rest} // Menggunakan `...rest` untuk mengaplikasikan props seperti `onClick`, `onFocus`, `style`, dll.
+    >
       {children}
     </button>
   );

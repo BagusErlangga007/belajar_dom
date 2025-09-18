@@ -15,7 +15,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      "@": "/src",
+      "@": "/Users/bagus erlangga/Documents/bagusfile/belajar_dom/belajar_dom/src", //ganti sesuai nama folder project
     },
   },
   css: {
